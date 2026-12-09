@@ -97,21 +97,16 @@ p{margin:0}
 
 /* thesis */
 .split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3.5rem;align-items:end}
-.chain{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center;margin-top:2rem}
-.chain span{font-family:var(--mono);font-size:.75rem;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:.25rem .75rem}
-.chain i{color:var(--faint);font-style:normal}
 .stats{display:flex;flex-wrap:wrap;gap:2.5rem 4rem;margin-top:3rem}
 .stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(3rem,6vw,4.5rem);line-height:1;font-variant-numeric:tabular-nums}
-.wide{aspect-ratio:2/1;margin-top:3.5rem}
-.slider{background:#fff}
-.tslide{position:absolute;inset:0;opacity:0;transform:scale(1.015);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
-.tslide.on{opacity:1;transform:none}
-.tslide video{object-fit:contain}
-.sound{position:absolute;right:1rem;bottom:1rem;z-index:2;color:#111;border-color:rgba(0,0,0,.15);background:rgba(255,255,255,.8);backdrop-filter:blur(6px);transition:opacity .4s}
-.sound[hidden]{display:inline-flex;opacity:0;pointer-events:none}
-.dots{display:flex;gap:.375rem}
-.dot{width:.5rem;height:.5rem;border-radius:999px;border:0;padding:0;background:var(--faint);cursor:pointer;transition:width .5s var(--ease),background .3s}
-.dot.on{width:1.5rem;background:var(--accent)}
+.research-feature{display:inline-flex;align-items:center;gap:.9rem;margin-top:1.5rem;padding:.55rem .9rem .55rem .55rem;border:1px solid rgba(56,189,248,.35);border-radius:.75rem;background:var(--surface);color:var(--text)}
+.research-feature:hover{border-color:var(--accent)}
+.research-feature img{width:3.1rem;height:3.1rem;border-radius:.4rem}
+.research-feature strong{display:block;font:400 1.3rem/1.2 var(--serif)}
+.research-feature .go{margin-left:.4rem}
+.research-frame{display:block;width:100%;height:min(76svh,43rem);min-height:20rem;scroll-margin-top:5rem;margin-top:1.75rem;border:1px solid rgba(56,189,248,.35);border-radius:.85rem;background:#0b0f14}
+.demo-shortcuts{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;margin-top:.85rem}
+.demo-shortcuts a{display:inline-flex;align-items:center;min-height:2.75rem;font-size:.875rem}
 
 /* work */
 .tabs{display:flex;gap:1.5rem}
@@ -224,6 +219,12 @@ footer{padding:clamp(3.5rem,7vw,5.5rem) 0 2.5rem}
   .nav ul{gap:1rem}.nav li:nth-child(4){display:none}
   .story li{grid-template-columns:4.5rem minmax(0,1fr)}
 }
+@media (max-width:420px){
+  .research-frame{height:min(70svh,35rem)}
+}
+@media (max-width:360px){
+  .nav,.nav ul{gap:.55rem}
+}
 @media (prefers-reduced-motion:reduce){
   .screen{transform:none!important}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -257,6 +258,11 @@ footer{padding:clamp(3.5rem,7vw,5.5rem) 0 2.5rem}
       <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Aylin</h1>
       <canvas id="name" role="img" aria-label="Aylin, written in particles that ripple like water"></canvas>
       <p class="lead">I'm an Applied AI Engineer with a background in computer vision, generative AI and production ML. I build systems that see faces, give them voices and reason through decisions <span class="it">— then measure whether they really do.</span></p>
+      <a class="research-feature" href="#research-showcase">
+        <img src="research/portrait.jpg" width="50" height="50" alt="">
+        <span><span class="mono">Interactive thesis presentation</span><strong>Speech-driven 3D avatars</strong></span>
+        <span class="go" aria-hidden="true">↓</span>
+      </a>
       <div class="coords mono">
         <span>41.0082° N · 28.9784° E</span>
         <span>Istanbul · <span id="clock">--:--</span></span>
@@ -281,27 +287,11 @@ footer{padding:clamp(3.5rem,7vw,5.5rem) 0 2.5rem}
         <h2 data-scramble>Giving a voice <span class="it">a face.</span></h2>
         <p class="body">How much identity and realism survive when a 3D talking head is built from very little? I built the full PyTorch pipeline and ran controlled ablations on input images and diffusion steps.</p>
       </div>
-      <div class="chain rv" aria-label="Pipeline">
-        <span>speech</span><i>→</i><span>DiffPoseTalk</span><i>→</i><span>FLAME motion</span><i>→</i><span>CAP4D Gaussians</span><i>→</i><span>avatar</span>
-      </div>
-      <p class="rv"><a class="ln go" href="research/">View Research Presentation <span aria-hidden="true">→</span></a></p>
-      <div class="rv" role="region" aria-roledescription="carousel" aria-label="Thesis results">
-        <div class="plate wide slider" id="tslider">
-          <div class="tslide on" aria-label="1 of 2">
-            <video id="talk" src="assets/thesis-speech.mp4" autoplay muted loop playsinline aria-label="My talking avatar, generated from speech by my thesis pipeline"></video>
-          </div>
-          <div class="tslide" aria-label="2 of 2" aria-hidden="true">
-            <video src="assets/thesis-avatar.mp4" autoplay muted loop playsinline aria-label="Ablation grid of generated avatars"></video>
-          </div>
-          <button class="btn sound" id="sound" type="button" aria-pressed="false">Sound on</button>
-        </div>
-        <div class="cap mono" style="align-items:center">
-          <span id="tcap">fig. 01 — my generated avatar, driven by my own voice</span>
-          <span style="display:flex;align-items:center;gap:.75rem">
-            <span class="dots"><button type="button" class="dot on" aria-label="Show talking avatar" data-i="0"></button><button type="button" class="dot" aria-label="Show ablation grid" data-i="1"></button></span>
-            <button class="step" id="tprev" type="button" aria-label="Previous">←</button><button class="step" id="tnext" type="button" aria-label="Next">→</button>
-          </span>
-        </div>
+      <iframe class="research-frame" id="research-showcase" name="research-showcase" src="research/" title="Interactive thesis presentation — Speech-driven 3D avatar synthesis" loading="lazy" allowfullscreen></iframe>
+      <div class="demo-shortcuts" aria-label="Jump to a video in the presentation">
+        <span class="mono">Jump to a demo</span>
+        <a class="ln go" href="research/#slide-4" target="research-showcase">Compare generation settings</a>
+        <a class="ln go" href="research/#slide-8" target="research-showcase">See my talking avatar</a>
       </div>
       <div class="stats rv" id="stats">
         <div class="stat"><b>~<span id="speed">1</span>×</b><span class="mono">faster avatar generation</span></div>
@@ -563,19 +553,6 @@ footer{padding:clamp(3.5rem,7vw,5.5rem) 0 2.5rem}
     bubbles = bubbles.filter((b) => b.a > .02);
     for (const b of bubbles) { b.y -= b.s; b.x += Math.sin(t * 3 + b.p) * .4; b.a *= .985; g.strokeStyle = 'rgba(56,189,248,' + b.a + ')'; g.beginPath(); g.arc(b.x, b.y, b.r, 0, 6.283); g.stroke(); }
     requestAnimationFrame(loop); }
-
-  /* ── thesis slider: talking avatar ↔ ablation grid ── */
-  const talk = $('#talk'), snd = $('#sound'), tsl = document.querySelectorAll('.tslide'), dots = document.querySelectorAll('.dot');
-  const caps = ['fig. 01 — my generated avatar, driven by my own voice', 'fig. 02 — ablation grid · input images – DDIM steps, 840-100 → 105-50'];
-  let ti = 0;
-  const tshow = (n) => { ti = (n + tsl.length) % tsl.length;
-    tsl.forEach((el, i) => { el.classList.toggle('on', i === ti); el.setAttribute('aria-hidden', i !== ti); });
-    dots.forEach((d, i) => d.classList.toggle('on', i === ti));
-    $('#tcap').textContent = caps[ti]; snd.hidden = ti !== 0;
-    if (ti !== 0 && !talk.muted) { talk.muted = true; snd.textContent = 'Sound on'; snd.setAttribute('aria-pressed', false); } };
-  $('#tprev').addEventListener('click', () => tshow(ti - 1)); $('#tnext').addEventListener('click', () => tshow(ti + 1));
-  dots.forEach((d) => d.addEventListener('click', () => tshow(+d.dataset.i)));
-  snd.addEventListener('click', () => { const on = talk.muted; talk.muted = !on; if (on) { talk.currentTime = 0; talk.play(); } snd.textContent = on ? 'Sound off' : 'Sound on'; snd.setAttribute('aria-pressed', on); });
 
   /* ── thesis count-up ── */
   const stats = $('#stats'), sp = $('#speed'), mn = $('#mins');

@@ -65,6 +65,16 @@ if (document.fullscreenEnabled) {
     fullscreen.textContent = document.fullscreenElement ? '⛶  Exit fullscreen' : '⛶  Fullscreen';
   });
 }
+if (window.self !== window.top) {
+  document.body.classList.add('embedded');
+  const brand = document.querySelector('.brand');
+  brand.textContent = 'Research presentation';
+  brand.href = location.href;
+  brand.target = '_blank';
+  brand.rel = 'noopener';
+  brand.setAttribute('aria-label', 'Open the presentation in a new tab');
+  brand.addEventListener('click', () => { brand.hash = slides[current].id; });
+}
 document.body.classList.add('presenting');
 document.querySelector('footer').hidden = false;
 readLocation();

@@ -81,7 +81,7 @@ footer { padding-bottom: env(safe-area-inset-bottom); background: var(--bg) }
   .slide { justify-content: flex-start; gap: 1.2rem }
   .split > div { gap: .85rem }
   .portrait { width: min(100%,23rem); align-self: center }
-  .cover br:first-of-type { display: none }
+  .cover h1 br:first-of-type { display: none }
   .split > div { min-width: 0; max-width: 100% }
   .columns, .columns.two { grid-template-columns: 1fr; gap: 1rem }
   article { padding-top: .85rem }
@@ -102,3 +102,17 @@ footer { padding-bottom: env(safe-area-inset-bottom); background: var(--bg) }
 }
 
 @media(max-width: 360px) { .brand span { display: none } }
+
+.embedded header { min-height: 3.3rem }
+.embedded #fullscreen { white-space: nowrap }
+.embedded .brand { font: .75rem var(--mono); color: var(--muted); white-space: normal }
+.embedded .brand::after { content: " ↗"; color: var(--accent) }
+.embedded main { overscroll-behavior-y: auto }
+@media(max-width:680px) {
+  .embedded .cover { display: grid; grid-template-columns: minmax(0,1fr) auto; align-content: start; align-items: start; gap: .9rem }
+  .embedded .cover > div, .embedded .cover figure { display: contents }
+  .embedded .cover .eyebrow, .embedded .cover .lead, .embedded .cover .credit { grid-column: 1 / -1 }
+  .embedded .cover h1 { grid-column: 1; grid-row: 2; font-size: clamp(2rem,7vw,3rem) }
+  .embedded .cover img { grid-column: 2; grid-row: 2; width: clamp(4rem,18vw,7rem); height: auto }
+  .embedded .cover figcaption { display: none }
+}
