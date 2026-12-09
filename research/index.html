@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/research/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>Speech-driven 3D avatar synthesis · Aylin Aydın</title>
+<meta name="description" content="Aylin Aydın’s interactive MSc research showcase on building and animating a 3D talking avatar from a few images and speech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="showcase.css">
+<script defer src="showcase.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../#thesis" aria-label="Aylin Aydın, back to portfolio">Aylin Aydın<span> / Research</span></a>
+  <button id="fullscreen" type="button" hidden>⛶ &nbsp; Fullscreen</button>
+</header>
+<main id="stage" aria-label="Research showcase">
+<section id="slide-1" class="slide split cover">
+  <div><p class="eyebrow">Research showcase · MSc thesis</p>
+  <h1>Speech-driven <br><em>3D avatar</em><br>synthesis.</h1>
+  <p class="lead">How much of a person’s likeness and expression can we recover from a few images and a voice?</p>
+  <p class="credit">Aylin Aydın · Boğaziçi University<br>Master’s thesis defense · 22 June 2026</p></div>
+  <figure class="portrait"><img src="portrait.jpg" width="512" height="512" alt="A frame of Aylin’s generated 3D avatar facing forward"><figcaption>Fig. 01 &nbsp; A frame from my speech-driven avatar</figcaption></figure>
+</section>
+<section id="slide-2" class="slide">
+  <p class="eyebrow">The research question</p><h2>Can a face keep its identity<br>when <em>the motion changes?</em></h2>
+  <p class="lead">A still portrait can look convincing. I tested what happens when the same avatar has to turn, change expression and speak.</p>
+  <div class="columns">
+    <article><h3>Same person</h3><p>I drove a reconstructed subject with their own recorded motion and compared the render with the original frames.</p></article>
+    <article><h3>Different person</h3><p>I transferred another subject’s motion to the avatar and checked whether it retained the target person’s likeness.</p></article>
+    <article><h3>Speech alone</h3><p>I replaced recorded facial motion with a trajectory predicted from audio and measured how the mouth moved.</p></article>
+  </div><p class="source">Controlled reenactment on NeRSemble · Phone captures for qualitative tests · Defense slides 23–26</p>
+</section>
+<section id="slide-3" class="slide">
+  <p class="eyebrow">System architecture</p><h2>Two paths to <em>one talking head.</em></h2>
+  <p class="lead">I built the pipeline around a reusable 3D head. A separate motion path supplies the expression and pose for each frame.</p>
+  <div class="pipeline">
+    <div><b>Appearance</b><ol><li>Reference images</li><li>Pixel3DMM face tracking</li><li>CAP4D synthetic views</li><li>3D Gaussian avatar</li></ol></div>
+    <div><b>Motion</b><ol><li>Speech audio</li><li>DiffPoseTalk</li><li>Motion adapter</li><li>Expression &amp; pose</li></ol></div>
+  </div>
+  <p class="take">At render time, the motion deforms a FLAME face mesh. The attached 3D Gaussians give the head its appearance.</p>
+  <p class="source">Defense slides 14–20</p>
+</section>
+<section id="slide-4" class="slide">
+  <p class="eyebrow">Avatar reconstruction</p><h2>What does a second <em>view buy?</em></h2>
+  <p class="lead">A portrait hides the far cheek and shows just one expression. CAP4D uses diffusion to synthesize other views and mouth shapes, then fits a 3D avatar to the real and generated images.</p>
+  <figure class="wide"><video controls playsinline preload="none" poster="comparison.jpg" src="../assets/thesis-avatar.mp4" aria-label="Silent comparison of eight avatar generation settings"></video><figcaption>Fig. 02 &nbsp; Same driving motion across eight settings. Watch the teeth and profile as the head turns. Silent clip.</figcaption></figure>
+  <p class="source">Generation settings and qualitative comparison · Defense slides 28–33</p>
+</section>
+<section id="slide-5" class="slide">
+  <p class="eyebrow">Experiment 01 · Generation cost</p><h2>Four hours to <em>one.</em></h2>
+  <p class="lead">With one reference image and the subject’s own driving motion, halving both the generated image count and the denoising steps cut generation time by 75%.</p>
+  <div class="results"><table><caption>NeRSemble · Single-reference self-reenactment · Selected settings</caption>
+  <thead><tr><th scope="col">Measure</th><th scope="col">Full setting</th><th scope="col">Reduced setting</th></tr></thead>
+  <tbody><tr><th scope="row">Images × DDIM steps</th><td>840 × 100</td><td>420 × 50</td></tr>
+  <tr class="highlight"><th scope="row">Generation time</th><td>240 min</td><td>60 min</td></tr>
+  <tr><th scope="row">Fidelity · PSNR ↑</th><td>19.45 ± 1.97</td><td>20.12 ± 2.41</td></tr>
+  <tr><th scope="row">Identity · CSIM ↑</th><td>0.787 ± 0.065</td><td>0.791 ± 0.068</td></tr></tbody></table></div>
+  <p class="source">↑ Higher is better · Quality values and spreads as reported in defense slide 34</p>
+</section>
+<section id="slide-6" class="slide">
+  <p class="eyebrow">Speech-driven animation</p><h2>Why the mouth needed <em>an adapter.</em></h2>
+  <div class="columns two"><article><p class="small-label">Direct transfer</p><h3>Shared parameters, different motion</h3><p>DiffPoseTalk predicts expression, jaw and head pose from audio. Feeding those values directly into CAP4D produced jitter and unstable mouth opening.</p></article>
+  <article><p class="small-label">My approach</p><h3>Translate the motion over time</h3><p>I compared a linear mapping and per-frame networks with adapters that use neighboring frames, facial geometry and identity cues.</p></article></div>
+  <p class="take">The adapter sits between the audio model and the renderer, so the same generated head can be tested with different motion mappings.</p><p class="source">Adapter design and variants · Defense slides 19–21</p>
+</section>
+<section id="slide-7" class="slide">
+  <p class="eyebrow">Experiment 02 · Motion transfer</p><h2>A closer match to <em>the speech.</em></h2>
+  <p class="lead">The semantic-geometry adapter reduced lip error and improved audio–visual synchronization over direct transfer. The original video gives a reference for the remaining gap.</p>
+  <div class="results"><table><caption>Selected speech-driving results · Defense slide 42</caption>
+  <thead><tr><th scope="col">Motion source</th><th scope="col">Lip vertex error ↓</th><th scope="col">Sync confidence ↑</th></tr></thead>
+  <tbody><tr><th scope="row">Direct transfer</th><td>12.426</td><td>2.045</td></tr>
+  <tr class="highlight"><th scope="row">v5 semantic geometry</th><td>7.363</td><td>2.827</td></tr>
+  <tr><th scope="row">Original video</th><td>—</td><td>3.714</td></tr></tbody></table></div>
+  <p class="source">Lip vertex error (LVE), lower is better · SyncNet confidence (LSE-C), higher is better · Dash indicates an unreported value</p>
+</section>
+<section id="slide-8" class="slide split">
+  <div><p class="eyebrow">Speech-driven result</p><h2>My avatar,<br><em>my voice.</em></h2>
+  <p class="lead">Play the clip with sound. Follow the jaw as the mouth opens, then look at the teeth and lip boundaries as it closes.</p>
+  <p class="take">The head retains my likeness. Wide mouth movements expose where the reconstruction has little information about the inside of the mouth.</p>
+  <p class="source">In-the-wild demo · Defense slides 40–43 and 53</p></div>
+  <figure class="portrait"><video controls playsinline preload="none" poster="portrait.jpg" src="../assets/thesis-speech.mp4" aria-label="Aylin’s 3D avatar animated by her own voice"></video><figcaption>Fig. 03 &nbsp; Speech-driven render · 11 seconds · With audio</figcaption></figure>
+</section>
+<section id="slide-9" class="slide">
+  <p class="eyebrow">Conclusion &amp; next experiment</p><h2>Evaluate the avatar <em>in motion.</em></h2>
+  <p class="lead">A lower-cost reconstruction kept its likeness in the controlled test. Speaking introduced another constraint. The predicted motion had to fit the face that would render it.</p>
+  <div class="columns two"><article><h3>What still breaks</h3><p>Glasses or a hand can become part of the avatar. Teeth and tongue lack explicit geometry, and fast expression changes can still flicker.</p></article>
+  <article><h3>What I’d test next</h3><p>Filter occluded reference images, model the mouth interior explicitly and train the motion adapter together with the avatar representation.</p></article></div>
+  <a class="paper" href="https://ieeexplore.ieee.org/document/11637014" target="_blank" rel="noopener">Representation Analysis for 3D Avatars <span>IEEE SIU 2026 ↗</span></a>
+  <p class="source">Conclusions, limitations and related publication · Defense slides 45–47</p>
+</section>
+</main>
+<footer hidden>
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <div class="controls"><span class="position" aria-live="polite" aria-atomic="true"></span>
+  <nav aria-label="Slide navigation"><button id="prev" type="button" aria-label="Previous slide">←</button><button id="next" type="button">Next &nbsp;→</button></nav></div>
+</footer>
+</body></html>
