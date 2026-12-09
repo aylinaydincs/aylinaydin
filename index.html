@@ -123,7 +123,7 @@ p{margin:0}
 .frame video{width:100%;height:100%;object-fit:cover}
 /* ING demo: a floating screen that tilts toward the cursor */
 .stage{perspective:1600px;padding:1rem 0 1.5rem}
-.screen{--rx:6deg;--ry:-10deg;position:relative;aspect-ratio:1264/760;border-radius:.875rem;overflow:hidden;background:#fff;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .9s var(--ease),box-shadow .9s;box-shadow:0 0 0 1px rgba(255,255,255,.1),-40px 60px 120px -50px rgba(56,189,248,.45),0 40px 80px -40px rgba(0,0,0,.9);will-change:transform}
+.screen{--rx:6deg;--ry:-10deg;position:relative;aspect-ratio:16/9;border-radius:.875rem;overflow:hidden;background:#fff;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .9s var(--ease),box-shadow .9s;box-shadow:0 0 0 1px rgba(255,255,255,.1),-40px 60px 120px -50px rgba(56,189,248,.45),0 40px 80px -40px rgba(0,0,0,.9);will-change:transform}
 .stage:hover .screen{transition:transform .25s ease-out,box-shadow .9s;box-shadow:0 0 0 1px rgba(255,255,255,.14),-30px 50px 120px -50px rgba(251,191,36,.5),0 40px 80px -40px rgba(0,0,0,.9)}
 .screen video{width:100%;height:100%;object-fit:cover;display:block}
 .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.06) 100%);mix-blend-mode:screen}
@@ -329,13 +329,13 @@ footer{padding:clamp(3.5rem,7vw,5.5rem) 0 2.5rem}
         </div>
       </div>
 
-      <div class="ing rv">
+      <div class="ing rv" id="ing-demo">
         <div>
           <div class="stage" id="stage">
             <div class="screen" id="screen">
-              <video src="assets/ing-demo.mp4" autoplay muted loop playsinline aria-label="Investment Committee Copilot demo"></video>
+              <video src="assets/ing-demo.mp4?v=en-175" autoplay muted loop playsinline aria-label="Investment Committee Copilot demo"></video>
               <span class="sheen" aria-hidden="true"></span>
-              <span class="chip mono"><span class="pulse" aria-hidden="true"></span>live demo · 2×</span>
+              <span class="chip mono"><span class="pulse" aria-hidden="true"></span>English demo · 1.75×</span>
             </div>
           </div>
           <div class="cap mono"><span>fig. 03 — the RM workspace, end to end</span><span>Team EyAy</span></div>
